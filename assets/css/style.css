@@ -844,3 +844,46 @@ textarea {
     transition-duration: .01ms !important;
   }
 }
+
+/* MOBILE ABOUT PAGE SCROLL FIX */
+
+@media (max-width: 768px) {
+
+  html,
+  body {
+    width: 100%;
+    min-height: 100%;
+    overflow-x: clip;
+    overflow-y: auto !important;
+    touch-action: pan-y pinch-zoom;
+  }
+
+  .about-visual-new {
+    width: 88%;
+    height: 260px;
+    margin: 20px auto 50px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .about-visual-new img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .about-section-new,
+  .about-grid-new {
+    height: auto;
+    min-height: 0;
+    overflow: visible;
+  }
+
+  main,
+  #main,
+  .page-content {
+    min-height: 0;
+    height: auto;
+    overflow: visible;
+  }
+}
