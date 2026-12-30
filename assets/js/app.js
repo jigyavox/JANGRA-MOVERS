@@ -1,140 +1,110 @@
 
 document.addEventListener("DOMContentLoaded", () => {
+  const header = document.querySelector("#header");
+  const menuToggle = document.querySelector("#menuToggle");
+  const mainNav = document.querySelector("#mainNav");
+  const loader = document.querySelector(".page-loader");
 
-  // 1. PAGE LOADER
-  const loader = document.getElementById("pageLoader");
-
+  // Page loader
   window.addEventListener("load", () => {
-    setTimeout(() => {
-      loader?.classList.add("loaded");
-    }, 500);
+    if (loader) {
+      loader.style.opacity = "0";
+      loader.style.visibility = "hidden";
+    }
   });
 
-  // Fallback for slow loading
   setTimeout(() => {
-    loader?.classList.add("loaded");
+    if (loader) {
+      loader.style.opacity = "0";
+      loader.style.visibility = "hidden";
+    }
   }, 2500);
 
+  // Header scroll effect
+  const updateHeader = () => {
+    if (header) {
+      header.classList.toggle("scrolled", window.scrollY > 40);
+    }
+  };
 
-  // 2. HEADER SCROLL EFFECT
-  const header = document.getElementById("header");
-
-  function updateHeader() {
-    if (!header) return;
-
-    header.classList.toggle(
-      "scrolled",
-      window.scrollY > 30
-    );
-  }
-
-  window.addEventListener("scroll", updateHeader, {
-    passive: true
-  });
-
+  window.addEventListener("scroll", updateHeader, { passive: true });
   updateHeader();
 
-
-  // 3. MOBILE NAVIGATION
-  const menuToggle = document.getElementById("menuToggle");
-  const mainNav = document.getElementById("mainNav");
-
-  menuToggle?.addEventListener("click", () => {
-    const isOpen = mainNav.classList.toggle("open");
-
-    menuToggle.setAttribute(
-      "aria-expanded",
-      String(isOpen)
-    );
-  });
-
-  mainNav?.querySelectorAll("a").forEach(link => {
-    link.addEventListener("click", () => {
-      mainNav.classList.remove("open");
-      menuToggle?.setAttribute("aria-expanded", "false");
+  // Mobile navigation
+  if (menuToggle && mainNav) {
+    menuToggle.addEventListener("click", () => {
+      const opened = mainNav.classList.toggle("active");
+      menuToggle.setAttribute("aria-expanded", String(opened));
     });
+
+    mainNav.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        mainNav.classList.remove("active");
+        menuToggle.setAttribute("aria-expanded", "false");
+      });
+    });
+  }
+
+  // Staggered scroll reveal
+  const revealItems = document.querySelectorAll(".reveal");
+
+  revealItems.forEach((item, index) => {
+    item.style.transitionDelay = `${(index % 4) * 110}ms`;
   });
-
-
-  // 4. SCROLL REVEAL ANIMATIONS
-  const revealElements = document.querySelectorAll(".reveal");
 
   if ("IntersectionObserver" in window) {
-
-    const revealObserver = new IntersectionObserver(
-      entries => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("visible");
-            revealObserver.unobserve(entry.target);
-          }
-        });
-      },
-      {
-        threshold: 0.12,
-        rootMargin: "0px 0px -40px 0px"
-      }
-    );
-
-    revealElements.forEach(element => {
-      revealObserver.observe(element);
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.12,
+      rootMargin: "0px 0px -40px 0px"
     });
 
+    revealItems.forEach(item => observer.observe(item));
   } else {
-    revealElements.forEach(element => {
-      element.classList.add("visible");
-    });
+    revealItems.forEach(item => item.classList.add("visible"));
   }
 
+  // Gentle image parallax
+  const images = document.querySelectorAll(".hero img");
 
-  // 5. CURRENT YEAR
-  const year = document.getElementById("currentYear");
+  window.addEventListener("scroll", () => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-  if (year) {
-    year.textContent = new Date().getFullYear();
-  }
-
-
-  // 6. BUTTON HOVER FEEDBACK
-  document.querySelectorAll(".button").forEach(button => {
-    button.addEventListener("pointerdown", () => {
-      button.style.transform = "scale(.97)";
-    });
-
-    button.addEventListener("pointerup", () => {
-      button.style.transform = "";
-    });
-
-    button.addEventListener("pointerleave", () => {
-      button.style.transform = "";
-    });
-  });
-
-
-  // 7. IMAGE LOAD EFFECT
-  document.querySelectorAll(".hero-image").forEach(image => {
-    image.classList.add("image-ready");
-  });
-
-
-  // 8. SMOOTH ANCHOR NAVIGATION
-  document.querySelectorAll('a[href^="#"]').forEach(link => {
-    link.addEventListener("click", event => {
-      const targetId = link.getAttribute("href");
-
-      if (!targetId || targetId === "#") return;
-
-      const target = document.querySelector(targetId);
-
-      if (target) {
-        event.preventDefault();
-
-        target.scrollIntoView({
-          behavior: "smooth",
-          block: "start"
-        });
+    images.forEach(img => {
+      const rect = img.getBoundingClientRect();
+      if (rect.bottom > 0 && rect.top < window.innerHeight) {
+        const movement = (rect.top - window.innerHeight / 2) * -0.025;
+        img.style.translate = `0 ${movement}px`;
       }
     });
+  }, { passive: true });
+
+  // Subtle pointer tilt for service cards
+  document.querySelectorAll(".service-card").forEach(card => {
+    card.addEventListener("pointermove", event => {
+      if (window.innerWidth < 768) return;
+
+      const rect = card.getBoundingClientRect();
+      const x = (event.clientX - rect.left) / rect.width - 0.5;
+      const y = (event.clientY - rect.top) / rect.height - 0.5;
+
+      card.style.transform =
+        `perspective(900px) rotateY(${x * 7}deg) rotateX(${-y * 7}deg) translateY(-8px)`;
+    });
+
+    card.addEventListener("pointerleave", () => {
+      card.style.transform = "";
+    });
   });
+
+  // Current year
+  const year = document.querySelector("#currentYear");
+  if (year) year.textContent = new Date().getFullYear();
 
 });
