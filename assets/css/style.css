@@ -357,7 +357,7 @@ button {
   height: 490px;
   background:
     linear-gradient(145deg,rgba(255,255,255,.08),rgba(20,30,45,.08)),
-    url('https://images.unsplash.com/photo-1600518464441-9154a4dea21b?auto=format&fit=crop&w=1100&q=85')
+    url('../file_00000000f680920889f8e81965e501d3.png') center/cover;
     center/cover;
   position: relative;
   overflow: hidden;
