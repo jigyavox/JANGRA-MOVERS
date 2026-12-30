@@ -998,3 +998,102 @@ header,
     transition-duration: .01ms !important;
   }
 }
+
+/* ==================================
+   JANGRA MOVERS - MOBILE HEADER FIX
+================================== */
+
+@media (max-width: 768px) {
+
+  #header,
+  .site-header {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    flex-wrap: wrap !important;
+    gap: 0 !important;
+    padding: 18px 22px !important;
+    min-height: 76px;
+    position: relative;
+    z-index: 9999;
+    background: rgba(255,255,255,.96) !important;
+    backdrop-filter: blur(18px);
+    box-shadow: 0 5px 25px rgba(20,30,45,.05);
+  }
+
+  .logo {
+    white-space: nowrap !important;
+    display: block !important;
+    font-size: 19px !important;
+    line-height: 1.2 !important;
+    letter-spacing: -.7px;
+    margin: 0 !important;
+  }
+
+  #menuToggle {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    border: 1px solid #e5e9ef;
+    border-radius: 13px;
+    background: #fff;
+    color: #101820;
+    font-size: 23px;
+    cursor: pointer;
+    z-index: 10001;
+  }
+
+  #mainNav {
+    display: none !important;
+    position: absolute !important;
+    top: 100% !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 0 !important;
+    padding: 12px 22px 22px !important;
+    background: rgba(255,255,255,.98) !important;
+    border-top: 1px solid #edf0f3;
+    box-shadow: 0 18px 35px rgba(20,30,45,.10);
+    border-radius: 0 0 20px 20px;
+  }
+
+  #mainNav.active {
+    display: flex !important;
+    animation: mobileMenuOpen .35s ease both;
+  }
+
+  #mainNav a {
+    display: block !important;
+    padding: 15px 12px !important;
+    width: 100%;
+    font-size: 16px !important;
+    border-bottom: 1px solid #edf0f3;
+    color: #151b22 !important;
+  }
+
+  #mainNav a:last-child {
+    border-bottom: 0;
+  }
+
+  #mainNav a:hover {
+    color: #6486a8 !important;
+    padding-left: 19px !important;
+  }
+
+}
+
+@keyframes mobileMenuOpen {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
