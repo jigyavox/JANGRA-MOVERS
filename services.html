@@ -1,0 +1,215 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Services | JANGRA MOVERS</title>
+<meta name="description" content="Explore JANGRA MOVERS relocation, packing, transportation and moving services across India.">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+.services-hero {
+  padding:150px 8% 100px;
+  background:linear-gradient(130deg,#fff,#eaf2f8);
+}
+.services-hero h1 {
+  font-size:clamp(3rem,8vw,7rem);
+  line-height:1;
+  letter-spacing:-5px;
+  margin:20px 0;
+  animation:serviceIntro 1s ease both;
+}
+.services-hero p {
+  max-width:650px;
+  line-height:1.8;
+  color:#68717d;
+  font-size:17px;
+}
+.services-area { padding:90px 8%; }
+.services-grid {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:22px;
+  margin-top:45px;
+}
+.service-box {
+  min-height:280px;
+  padding:32px;
+  border:1px solid #e5eaf0;
+  border-radius:22px;
+  background:rgba(255,255,255,.88);
+  position:relative;
+  overflow:hidden;
+  transition:transform .5s ease,box-shadow .5s ease;
+}
+.service-box::before {
+  content:"";
+  position:absolute;
+  width:180px;
+  height:180px;
+  right:-90px;
+  top:-90px;
+  border-radius:50%;
+  background:#dcecff;
+  transition:transform .6s ease;
+}
+.service-box:hover {
+  transform:translateY(-12px);
+  box-shadow:0 25px 55px #152c451a;
+}
+.service-box:hover::before { transform:scale(2); }
+.service-number {
+  font-size:13px;
+  color:#8793a1;
+  position:relative;
+}
+.service-box h2 {
+  font-size:24px;
+  margin-top:65px;
+  position:relative;
+}
+.service-box p {
+  color:#68717d;
+  line-height:1.75;
+  position:relative;
+}
+.service-arrow {
+  position:absolute;
+  right:30px;
+  bottom:25px;
+  font-size:24px;
+  transition:transform .3s ease;
+}
+.service-box:hover .service-arrow { transform:translate(6px,-6px); }
+.services-banner {
+  margin:30px 8% 80px;
+  padding:65px;
+  border-radius:25px;
+  background:#101820;
+  color:#fff;
+}
+.services-banner h2 {
+  font-size:clamp(2.2rem,5vw,4rem);
+  letter-spacing:-2px;
+}
+.services-banner p { color:#c4ced8; line-height:1.8; }
+@keyframes serviceIntro {
+  from {opacity:0;transform:translateY(45px);filter:blur(8px);}
+  to {opacity:1;transform:translateY(0);filter:blur(0);}
+}
+@media(max-width:850px) {
+  .services-grid {grid-template-columns:repeat(2,minmax(0,1fr));}
+}
+@media(max-width:600px) {
+  .services-hero {padding:120px 7% 70px;}
+  .services-hero h1 {letter-spacing:-2px;}
+  .services-area {padding:65px 7%;}
+  .services-grid {grid-template-columns:1fr;}
+  .service-box {min-height:245px;}
+  .services-banner {margin:20px 5% 55px;padding:35px 25px;}
+}
+</style>
+</head>
+
+<body>
+<header id="header" class="site-header">
+  <a href="index.html" class="logo">JANGRA <span>MOVERS.</span></a>
+  <button id="menuToggle" aria-label="Open menu" aria-expanded="false">☰</button>
+  <nav id="mainNav">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="services.html">Services</a>
+    <a href="contact.html">Contact</a>
+    <a href="quote.html">Get Quote</a>
+  </nav>
+</header>
+
+<main>
+<section class="services-hero">
+  <p>JANGRA MOVERS / OUR SERVICES</p>
+  <h1>Moving made<br>more meaningful.</h1>
+  <p>From household moves to business relocations, explore moving and transportation solutions designed around different requirements across India.</p>
+</section>
+
+<section class="services-area">
+  <p>WHAT WE OFFER</p>
+  <h2 style="font-size:clamp(2rem,5vw,4rem);letter-spacing:-2px;">Solutions for every move.</h2>
+
+  <div class="services-grid">
+    <article class="service-box reveal">
+      <span class="service-number">01 / RESIDENTIAL</span>
+      <h2>Home Shifting</h2>
+      <p>Organised relocation assistance for household belongings and personal goods.</p>
+      <span class="service-arrow">↗</span>
+    </article>
+
+    <article class="service-box reveal">
+      <span class="service-number">02 / BUSINESS</span>
+      <h2>Office Relocation</h2>
+      <p>Moving support for offices, workspaces, furniture and business equipment.</p>
+      <span class="service-arrow">↗</span>
+    </article>
+
+    <article class="service-box reveal">
+      <span class="service-number">03 / COMMERCIAL</span>
+      <h2>Commercial Moving</h2>
+      <p>Transportation coordination for commercial goods and business moves.</p>
+      <span class="service-arrow">↗</span>
+    </article>
+
+    <article class="service-box reveal">
+      <span class="service-number">04 / VEHICLES</span>
+      <h2>Vehicle Transport</h2>
+      <p>Relocation assistance for cars and two-wheelers between destinations.</p>
+      <span class="service-arrow">↗</span>
+    </article>
+
+    <article class="service-box reveal">
+      <span class="service-number">05 / PACKING</span>
+      <h2>Packing & Unpacking</h2>
+      <p>Packing and unpacking assistance for a more organised moving experience.</p>
+      <span class="service-arrow">↗</span>
+    </article>
+
+    <article class="service-box reveal">
+      <span class="service-number">06 / TRANSPORT</span>
+      <h2>Goods Transportation</h2>
+      <p>Transportation arrangements for different goods and delivery requirements.</p>
+      <span class="service-arrow">↗</span>
+    </article>
+
+    <article class="service-box reveal">
+      <span class="service-number">07 / RELOCATION</span>
+      <h2>Domestic Relocation</h2>
+      <p>Moving coordination for journeys between cities and states across India.</p>
+      <span class="service-arrow">↗</span>
+    </article>
+
+    <article class="service-box reveal">
+      <span class="service-number">08 / CUSTOM</span>
+      <h2>Custom Moving</h2>
+      <p>Moving solutions planned around specific customer and business requirements.</p>
+      <span class="service-arrow">↗</span>
+    </article>
+  </div>
+</section>
+
+<section class="services-banner reveal">
+  <p>LET'S PLAN YOUR NEXT MOVE</p>
+  <h2>Your journey.<br>Our moving solutions.</h2>
+  <p>Share your requirements to explore a suitable relocation solution.</p>
+  <a href="quote.html" class="btn">Request a Quote →</a>
+</section>
+</main>
+
+<footer>
+  <p>© <span id="currentYear"></span> JANGRA MOVERS. All rights reserved.</p>
+  <a href="index.html">Back to Home ↑</a>
+</footer>
+
+<script src="assets/js/app.js"></script>
+</body>
+</html>
